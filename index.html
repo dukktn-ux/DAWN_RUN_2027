@@ -356,28 +356,6 @@ h2 { font-size: 1.45rem; }
   font-size: .81rem;
   letter-spacing: .11em;
 }
-.result-growth {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  justify-items: center;
-  align-items: center;
-  gap: 1px 9px;
-  width: min(100%, 232px);
-  padding: 6px 8px;
-  border: 1px solid #f7d99d85;
-  border-radius: 5px;
-  color: #fff0d5;
-  background: #251e3bea;
-}
-.result-growth h3 {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: .84rem;
-  font-weight: 800;
-}
-.result-growth figure { margin: 0; font-size: .8rem; }
-.result-growth canvas { display: block; width: 64px; height: 46px; image-rendering: pixelated; }
-.result-growth-arrow { color: #ffdb91; font-weight: 800; }
 .result-details-link, .result-help {
   min-height: 44px;
   color: #fff0d5;
@@ -635,7 +613,7 @@ h2 { font-size: 1.45rem; }
   margin-inline: auto;
   min-height: 44px;
 }
-  </style>
+</style>
 </head>
 <body>
   <main class="game" id="game" data-mode="title" aria-label="DAWN RUN">
@@ -654,8 +632,8 @@ h2 { font-size: 1.45rem; }
       </div>
       <span class="hud-stat" aria-label="走行距離"><strong id="distance">0</strong> m</span>
       <div class="speed-meter" id="speed-meter">
-        <div class="speed-label"><span>速度</span><strong id="speed-doubled" hidden>×2</strong></div>
-        <progress id="speed-gauge" max="125" value="14" aria-label="走行速度" aria-valuetext="14 m/s"></progress>
+        <div class="speed-label"><span>速度</span><strong id="speed-multiplier" hidden></strong></div>
+        <progress id="speed-gauge" max="245" value="14" aria-label="走行速度" aria-valuetext="14 m/s"></progress>
       </div>
       <button class="pause-button" id="pause" type="button" aria-label="一時停止">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
@@ -715,7 +693,7 @@ h2 { font-size: 1.45rem; }
         </ul>
         <ul class="help-bonuses">
           <li><canvas width="33" height="33" data-help-icon="heart" aria-hidden="true"></canvas><span>ハートで回復</span></li>
-          <li><canvas width="33" height="33" data-help-icon="bell" aria-hidden="true"></canvas><span>金の鈴で10秒無敵</span></li>
+          <li><canvas width="33" height="33" data-help-icon="bell" aria-hidden="true"></canvas><span>金の鈴で10秒無敵・速度2倍<br>無敵中は鈴ごとに＋0.5倍（最大4倍）</span></li>
         </ul>
         <button class="action" id="start" type="button" aria-describedby="instructions">スタート</button>
         <button class="text-action" id="help-title-back" type="button">タイトルへ</button>
@@ -750,12 +728,6 @@ h2 { font-size: 1.45rem; }
           <p class="result-best">自己ベスト <strong id="result-best-distance">0</strong> m <span id="result-new-record" hidden>新記録！</span></p>
           <p class="result-achievement" id="result-achievement" hidden>初日の出到達</p>
         </div>
-        <section class="result-growth" aria-labelledby="result-growth-title">
-          <h3 id="result-growth-title">羊の成長</h3>
-          <figure><canvas id="result-sheep-start" width="64" height="46" aria-hidden="true"></canvas><figcaption>スタート</figcaption></figure>
-          <span class="result-growth-arrow" aria-hidden="true">→</span>
-          <figure><canvas id="result-sheep-peak" width="64" height="46" aria-hidden="true"></canvas><figcaption>最大</figcaption></figure>
-        </section>
         <button class="result-details-link" id="result-open-details" type="button" aria-haspopup="dialog">内訳を見る</button>
         <div class="result-actions">
           <button class="action" id="retry" type="button">再挑戦</button>
@@ -780,7 +752,7 @@ h2 { font-size: 1.45rem; }
     </section>
     <noscript><p class="no-script">遊ぶにはブラウザでJavaScriptを有効にしてください。</p></noscript>
   </main>
-  <script>
+<script>
 "use strict";
 
 const WoolArt = (() => {
@@ -1071,9 +1043,8 @@ const WoolArt = (() => {
   const maxWool = growthStops.at(-1)[0];
   return { canvasOf, capture, project, turn, frameCount, sheepFrames, props, sheepScale, maxWool };
 })();
-
-  </script>
-  <script>
+</script>
+<script>
 "use strict";
 
 const sunriseDistance = 5000;
@@ -1365,14 +1336,6 @@ class SheepScene {
   sheepSprite(size, frame) {
     const fluff = Number(size >= 1.32) + Number(size >= 1.76);
     return this.sheep[fluff][frame];
-  }
-
-  paintSheepSize(canvas, size) {
-    const pen = canvas.getContext("2d");
-    const span = Math.round(Math.min(canvas.height, 20 * size));
-    pen.clearRect(0, 0, canvas.width, canvas.height);
-    pen.imageSmoothingEnabled = false;
-    pen.drawImage(this.sheepSprite(size, 0), Math.round((canvas.width - span) / 2), canvas.height - span, span, span);
   }
 
   sheepPose(point, run, rotation, motion) {
@@ -1713,9 +1676,8 @@ class SheepScene {
     this.popups(run);
   }
 }
-
-  </script>
-  <script>
+</script>
+<script>
 "use strict";
 
 class DawnAudio {
@@ -1869,9 +1831,8 @@ class DawnAudio {
     }
   }
 }
-
-  </script>
-  <script>
+</script>
+<script>
 (() => {
   "use strict";
 
@@ -1883,7 +1844,7 @@ class DawnAudio {
   soundToggle.hidden = !sound.AudioContext;
   const ui = {
     hud: byId("hud"), hearts: byId("hearts"), distance: byId("distance"), speedMeter: byId("speed-meter"),
-    speedGauge: byId("speed-gauge"), speedDoubled: byId("speed-doubled"),
+    speedGauge: byId("speed-gauge"), speedMultiplier: byId("speed-multiplier"),
     boostMeter: byId("boost-meter"), boostSeconds: byId("boost-seconds"), boostBar: byId("boost-bar"),
     boostCutin: byId("boost-cutin"), cancelCutin: byId("cancel-cutin"), growth: byId("growth-notice"),
     sunrise: byId("sunrise-notice"),
@@ -1896,6 +1857,9 @@ class DawnAudio {
   const maximumHealth = 3;
   const baseRadius = 1.45;
   const boostDuration = 10;
+  const initialBoostMultiplier = 2;
+  const boostMultiplierStep = 0.5;
+  const maxBoostMultiplier = 4;
   const cutinDurationMs = 900;
   const baseSpeeds = [[0, 14], [100, 21], [500, 30], [1500, 42], [3000, 52], [5000, 58]];
   const breakPoints = 5;
@@ -1972,6 +1936,7 @@ class DawnAudio {
       seconds: 0,
       safeFor: 0,
       boostUntil: 0,
+      boostMultiplier: 1,
       slowUntil: 0,
       setbackNotice: false,
       noticeUntil: 0,
@@ -2014,9 +1979,11 @@ class DawnAudio {
     ui.boostCutin.hidden = mode !== "cutin" || cutinKind !== "boost";
     ui.cancelCutin.hidden = mode !== "cutin" || cutinKind !== "cancel";
     ui.speedMeter.classList.toggle("boosted", boostTime > 0);
-    ui.speedDoubled.hidden = boostTime === 0;
+    ui.speedMultiplier.hidden = boostTime === 0;
     ui.boostMeter.classList.toggle("ending", boostTime > 0 && boostTime <= 5);
     if (boostTime > 0) {
+      const multiplierText = "×" + run.boostMultiplier;
+      if (ui.speedMultiplier.textContent !== multiplierText) ui.speedMultiplier.textContent = multiplierText;
       ui.boostSeconds.textContent = Math.ceil(boostTime);
       ui.boostBar.value = boostTime;
     }
@@ -2098,8 +2065,6 @@ class DawnAudio {
     byId("result-distance").textContent = numberFormat.format(meters);
     byId("result-best-distance").textContent = numberFormat.format(bestDistance);
     byId("result-new-record").hidden = previousBest === 0 || meters <= previousBest;
-    scene.paintSheepSize(byId("result-sheep-start"), WoolArt.sheepScale(initialWool));
-    scene.paintSheepSize(byId("result-sheep-peak"), WoolArt.sheepScale(run.peak));
     byId("result-distance-detail").textContent = numberFormat.format(meters);
     byId("result-distance-points").textContent = numberFormat.format(meters);
     for (const kind of collectibleKinds) {
@@ -2201,6 +2166,7 @@ class DawnAudio {
       const boosted = run.seconds < run.boostUntil;
       if (boosted) {
         run.boostUntil = run.seconds;
+        run.boostMultiplier = 1;
         run.safeFor = Math.max(run.safeFor, 0.7);
       } else {
         run.slowUntil = run.seconds + 1;
@@ -2258,13 +2224,15 @@ class DawnAudio {
   function advance(dt) {
     const wasBoosted = run.seconds < run.boostUntil;
     run.seconds += dt;
-    if (wasBoosted && run.seconds >= run.boostUntil) sound.play("expiry");
+    if (wasBoosted && run.seconds >= run.boostUntil) {
+      run.boostMultiplier = 1;
+      sound.play("expiry");
+    }
     const distanceSpeed = baseSpeedFor(run.distance);
     const woolBonus = clamp((run.wool - initialWool) * 0.038, 0, 2.3);
-    const boostMultiplier = run.seconds < run.boostUntil ? 2 : 1;
     const slowMultiplier = run.seconds < run.slowUntil ? 0.72 : 1;
-    const speedTarget = (distanceSpeed + woolBonus) * boostMultiplier * slowMultiplier;
-    const acceleration = boostMultiplier === 2 ? 12 : 3;
+    const speedTarget = (distanceSpeed + woolBonus) * run.boostMultiplier * slowMultiplier;
+    const acceleration = run.boostMultiplier > 1 ? 12 : 3;
     run.speed += (speedTarget - run.speed) * (1 - Math.exp(-acceleration * dt));
     const travel = run.speed * dt;
     const previousDistance = run.distance;
@@ -2314,6 +2282,9 @@ class DawnAudio {
       if (cutinEndsAt === null) cutinEndsAt = now + cutinDurationMs;
       if (now >= cutinEndsAt) {
         if (cutinKind === "boost") {
+          run.boostMultiplier = run.seconds < run.boostUntil
+            ? Math.min(maxBoostMultiplier, run.boostMultiplier + boostMultiplierStep)
+            : initialBoostMultiplier;
           run.boostUntil = run.seconds + boostDuration;
           run.slowUntil = 0;
           run.particles.push({ x: run.x, born: run.seconds, color: "#ffe28c", pickup: true });
@@ -2417,7 +2388,6 @@ class DawnAudio {
 
   requestAnimationFrame(frame);
 })();
-
-  </script>
+</script>
 </body>
 </html>
