@@ -27,6 +27,8 @@ body {
 button { font: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid #32547d; outline-offset: 3px; }
 .game {
+  --boost-ring-size: clamp(50px, 15vw, 64px);
+  --boost-ring-right: max(11px, env(safe-area-inset-right));
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -148,7 +150,6 @@ h2 { font-size: 1.45rem; }
 .menu-button:hover { background: #ffdfb5; }
 .menu-button[aria-pressed="false"] { background: #eae3ec; color: #51475e; }
 .pause-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.welcome .help-trial { display: block; width: 100%; margin-top: 7px; }
 #game[data-mode="result"] #course { visibility: hidden; }
 .welcome {
   align-items: safe center;
@@ -157,14 +158,15 @@ h2 { font-size: 1.45rem; }
 }
 .welcome .intro {
   width: min(100%, 438px);
-  padding: clamp(12px, 3.7vw, 22px);
+  padding: clamp(12px, 3.6vw, 22px);
+  border-radius: 9px;
   color: #251b31;
-  background: #fff7e7;
+  background: #fff6e5;
 }
 .intro h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
 .help-guide {
   display: grid;
-  gap: 9px;
+  gap: 10px;
   margin: .82rem 0 .68rem;
   padding: 0;
   list-style: none;
@@ -172,11 +174,11 @@ h2 { font-size: 1.45rem; }
 }
 .help-guide li {
   display: grid;
-  grid-template-columns: minmax(90px, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(84px, 35%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(8px, 2.7vw, 13px);
-  font-size: clamp(1.12rem, 5.5vw, 1.34rem);
-  line-height: 1.31;
+  font-size: clamp(1rem, 5vw, 1.34rem);
+  line-height: 1.23;
 }
 .guide-art {
   min-height: 58px;
@@ -200,30 +202,46 @@ h2 { font-size: 1.45rem; }
   display: block;
   margin-top: .18rem;
   color: #44384b;
-  font-size: clamp(.94rem, 4vw, 1.08rem);
+  font-size: clamp(.82rem, 3.65vw, 1rem);
   font-weight: 640;
   line-height: 1.32;
 }
 .help-bonuses {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .25rem .64rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
   margin: .38rem 0 0;
-  padding: .5rem 0 0;
+  padding: .62rem 0 0;
   border-top: 1px solid #d7b9a7;
   list-style: none;
 }
 .help-bonuses li {
-  display: flex;
+  display: grid;
+  grid-template-columns: clamp(21px, 7vw, 33px) minmax(0, 1fr);
   align-items: center;
-  gap: .26rem;
-  font-size: clamp(.97rem, 4.25vw, 1.1rem);
-  font-weight: 735;
+  gap: clamp(3px, 1.45vw, 7px);
+  min-height: 55px;
+  padding: 6px;
+  border: 1px solid #c9aa99;
+  border-radius: 6px;
+  background: #fff0d8;
+  font-size: clamp(.79rem, 3.7vw, 1rem);
+  line-height: 1.2;
+  text-align: left;
 }
-.welcome .action { min-height: 57px; margin-top: .8rem; font-size: 1.28rem; }
-.welcome .text-action { min-height: 47px; font-size: 1rem; }
+.help-bonuses canvas { display: block; width: 100%; height: auto; }
+.help-bonuses small {
+  display: block;
+  margin-top: .14rem;
+  font-size: clamp(.69rem, 3.15vw, .88rem);
+  font-weight: 640;
+}
+.help-actions { display: grid; gap: 7px; margin-top: 10px; }
+.help-actions .action { min-height: 50px; margin: 0; font-size: 1.2rem; }
+.help-navigation { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.help-navigation .menu-button { padding-inline: 4px; font-size: clamp(.8rem, 3.55vw, .95rem); }
+.help-navigation .help-result-back { border-color: #a27770; background: #ffe7cf; }
+.help-navigation .help-result-back:hover { background: #ffdfb5; }
 .results-screen {
   position: absolute;
   z-index: 2;
@@ -468,29 +486,30 @@ h2 { font-size: 1.45rem; }
   position: absolute;
   z-index: 2;
   top: calc(max(10px, env(safe-area-inset-top)) + 65px);
-  right: max(11px, env(safe-area-inset-right));
-  width: clamp(50px, 15vw, 64px);
+  right: var(--boost-ring-right);
+  width: var(--boost-ring-size);
   pointer-events: none;
 }
 .boost-meter canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .sheep-dialogue {
+  --sheep-portrait-size: clamp(54px, 15.2vw, 68px);
   position: absolute;
   z-index: 2;
   top: calc(max(10px, env(safe-area-inset-top)) + 69px);
-  left: clamp(12px, 8%, 34px);
-  right: calc(clamp(50px, 15vw, 64px) + 22px);
+  left: max(12px, env(safe-area-inset-left));
+  right: calc(var(--boost-ring-size) + var(--boost-ring-right) + 10px);
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: var(--sheep-portrait-size) minmax(0, 1fr);
   align-items: start;
-  gap: 11px;
+  gap: 14px;
   pointer-events: none;
 }
 .sheep-portrait {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: var(--sheep-portrait-size);
+  height: var(--sheep-portrait-size);
   border: 2px solid #5d516f;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff1d9;
   box-shadow: 0 3px #25213b54;
   image-rendering: pixelated;
@@ -505,42 +524,44 @@ h2 { font-size: 1.45rem; }
   align-content: center;
   justify-self: start;
   width: max-content;
+  min-width: min(100%, 7em);
   max-width: 100%;
-  min-height: 40px;
+  min-height: var(--sheep-portrait-size);
   margin: 0;
-  padding: .36rem .58rem;
+  padding: .48rem .70rem;
   border: 2px solid var(--bubble-border);
-  border-radius: 9px;
+  border-radius: 11px;
   background: var(--bubble-bg);
   box-shadow: 0 3px #25213b54;
   color: #392d46;
-  font-size: clamp(.76rem, 3.7vw, .98rem);
+  font-size: clamp(.95rem, 4.8vw, 1.32rem);
   font-weight: 820;
-  line-height: 1.23;
+  line-height: 1.25;
   text-align: center;
   white-space: pre-line;
+  line-break: strict;
 }
 .sheep-speech::before, .sheep-speech::after {
   position: absolute;
-  top: 18px;
+  top: calc(var(--sheep-portrait-size) / 2 - 2px);
   right: 100%;
   transform: translateY(-50%);
   border: solid transparent;
   content: "";
 }
-.sheep-speech::before { border-width: 7px 9px 7px 0; border-right-color: var(--bubble-border); }
-.sheep-speech::after { border-width: 4px 6px 4px 0; border-right-color: var(--bubble-bg); }
+.sheep-speech::before { border-width: 9px 11px 9px 0; border-right-color: var(--bubble-border); }
+.sheep-speech::after { border-width: 6px 8px 6px 0; border-right-color: var(--bubble-bg); }
 .sheep-speech[data-tone="milestone"] {
   --bubble-bg: #fff2c8;
   --bubble-border: #905149;
   color: #773d3e;
-  font-size: clamp(.82rem, 4.2vw, 1.08rem);
+  font-size: clamp(1rem, 5.2vw, 1.42rem);
 }
 .sheep-speech[data-tone="sunrise"] {
   --bubble-bg: #fff2c8;
   --bubble-border: #905149;
   color: #773d3e;
-  font-size: clamp(.78rem, 3.75vw, 1rem);
+  font-size: clamp(.95rem, 4.5vw, 1.25rem);
 }
 .sheep-speech[data-tone="setback"] {
   --bubble-bg: #f5e6fb;
@@ -678,7 +699,7 @@ h2 { font-size: 1.45rem; }
             </div>
             <div class="guide-copy">
               <strong>左右に動かす</strong>
-              <small>画面を指でなぞる<br>PCは矢印キー</small>
+              <small>指でなぞる／PCは矢印キー</small>
             </div>
           </li>
           <li>
@@ -688,8 +709,8 @@ h2 { font-size: 1.45rem; }
               <canvas width="32" height="35" data-help-icon="snowball" data-outlined></canvas>
             </div>
             <div class="guide-copy">
-              <strong>白いふちの物で大きくなる</strong>
-              <small>育つと雪玉も巻き込める</small>
+              <strong>集めて大きくなる</strong>
+              <small>白いふちの物を集める<br>育つと雪玉も巻き込める</small>
             </div>
           </li>
           <li>
@@ -699,20 +720,33 @@ h2 { font-size: 1.45rem; }
               <canvas width="32" height="35" data-help-icon="purpleDaruma"></canvas>
             </div>
             <div class="guide-copy">
-              <strong>障害物はよける</strong>
-              <small>爆弾はハート2個・紫だるまは無敵解除</small>
+              <strong>障害物をよける</strong>
+              <small>爆弾でハート2個減少<br>紫だるまで無敵解除</small>
             </div>
           </li>
         </ul>
         <ul class="help-bonuses">
-          <li><canvas width="33" height="33" data-help-icon="heart" aria-hidden="true"></canvas><span>ハートで回復</span></li>
-          <li><canvas width="33" height="33" data-help-icon="bell" aria-hidden="true"></canvas><span>鈴で加速。金色の輪が無敵の残り</span></li>
-          <li>初日の出の先で左右の道を選ぶ</li>
+          <li>
+            <canvas width="33" height="33" data-help-icon="heart" aria-hidden="true"></canvas>
+            <strong>ハートで回復</strong>
+          </li>
+          <li>
+            <canvas width="33" height="33" data-help-icon="bell" aria-hidden="true"></canvas>
+            <div>
+              <strong>鈴で加速・無敵</strong>
+              <small>金色の輪は無敵の残り</small>
+            </div>
+          </li>
         </ul>
-        <button class="action" id="start" type="button" aria-describedby="instructions">スタート</button>
-        <button class="menu-button help-trial" id="help-trial" type="button" hidden>タイムアタック</button>
-        <button class="text-action" id="help-title-back" type="button">タイトルへ</button>
-        <button class="action" id="help-resume" type="button" hidden>ゲームに戻る</button>
+        <div class="help-actions">
+          <button class="action" id="start" type="button" aria-describedby="instructions">スタート</button>
+          <button class="menu-button" id="help-trial" type="button" hidden>タイムアタック</button>
+          <div class="help-navigation" id="help-navigation">
+            <button class="menu-button help-result-back" id="help-result-back" type="button" hidden>リザルトに戻る</button>
+            <button class="menu-button" id="help-title-back" type="button">タイトルへ</button>
+          </div>
+          <button class="action" id="help-resume" type="button" hidden>ゲームに戻る</button>
+        </div>
       </div>
     </section>
     <section class="overlay" id="paused" aria-labelledby="paused-title" hidden>
@@ -1801,9 +1835,10 @@ class SheepScene {
     const opacity = (reduced ? 0.46 : 0.82 + power * 0.11 + rush * 0.07) * energy;
     ctx.save();
     if (!reduced) {
-      const tremor = (0.45 + power * 0.50 + rush * 0.85) * energy;
-      const time = run.seconds * WoolArt.turn;
-      ctx.translate(Math.sin(time * 8) * tremor, Math.cos(time * 11) * tremor * 0.68);
+      // Move the entire streak layer by several canvas pixels so the shake reads through the flowing lines.
+      const shake = (3.4 + power * 2.4 + rush * 3.2) * energy;
+      const phase = run.seconds * WoolArt.turn * 4.5;
+      ctx.translate(Math.sin(phase) * shake, Math.cos(phase) * shake * 0.4);
     }
 
     // Each side targets a different edge, with a single vanishing point on the road.
@@ -2143,7 +2178,7 @@ class DawnAudio {
     timer: byId("hud-timer"),
     titleTrial: byId("title-trial"), helpTrial: byId("help-trial"), resultTrial: byId("result-trial"),
     title: byId("title-screen"), start: byId("start"), helpTitleBack: byId("help-title-back"),
-    helpResume: byId("help-resume"),
+    helpNavigation: byId("help-navigation"), helpResultBack: byId("help-result-back"), helpResume: byId("help-resume"),
     welcome: byId("welcome"), paused: byId("paused"), result: byId("result"),
   };
 
@@ -2270,7 +2305,9 @@ class DawnAudio {
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   let mode = "title";
-  let run = newRun();
+  const helpBackdrop = newRun();
+  let run = helpBackdrop;
+  let resultScrollBeforeHelp = 0;
   let drag = null;
   let previousFrame = null;
   let cutinKind = null;
@@ -2394,22 +2431,26 @@ class DawnAudio {
 
   function switchMode(nextMode) {
     const preserveSteering = nextMode === "cutin" || mode === "cutin";
+    const returningToResult = mode === "resultHelp" && nextMode === "result";
     mode = nextMode;
     game.dataset.mode = mode;
     game.dataset.run = run.trial ? "trial" : "normal";
     const pauseHelp = mode === "pauseHelp";
+    const resultHelp = mode === "resultHelp";
+    const menuHelp = mode === "ready" || resultHelp;
     const trialUnlocked = bestScore >= trialUnlockScore;
     ui.title.hidden = mode !== "title";
     ui.titleTrial.hidden = !trialUnlocked;
-    ui.helpTrial.hidden = mode !== "ready" || !trialUnlocked;
+    ui.helpTrial.hidden = !menuHelp || !trialUnlocked;
     ui.resultTrial.hidden = !trialUnlocked || run.trial;
-    ui.welcome.hidden = mode !== "ready" && !pauseHelp;
+    ui.welcome.hidden = !menuHelp && !pauseHelp;
     ui.start.hidden = pauseHelp;
-    ui.helpTitleBack.hidden = pauseHelp;
+    ui.helpNavigation.hidden = pauseHelp;
+    ui.helpResultBack.hidden = !resultHelp;
     ui.helpResume.hidden = !pauseHelp;
     ui.paused.hidden = mode !== "paused";
     ui.result.hidden = mode !== "result";
-    if (mode === "result") ui.result.scrollTop = 0;
+    if (mode === "result") ui.result.scrollTop = returningToResult ? resultScrollBeforeHelp : 0;
     ui.hud.hidden = mode !== "playing" && mode !== "paused";
     updateHud();
     if (!preserveSteering) {
@@ -2842,7 +2883,8 @@ class DawnAudio {
 
     if (dirty || scene.dirty) {
       if (mode !== "title" && mode !== "result" && mode !== "cutin") {
-        scene.draw(mode, run, types);
+        const menuHelp = mode === "ready" || mode === "resultHelp";
+        scene.draw(menuHelp ? "ready" : mode, menuHelp ? helpBackdrop : run, types);
       }
       scene.dirty = false;
       dirty = false;
@@ -2918,9 +2960,16 @@ class DawnAudio {
   }
   byId("result-open-details").addEventListener("click", () => byId("result-details").showModal());
   byId("show-help").addEventListener("click", () => {
-    run = newRun();
-    switchMode("ready");
-    byId("start").focus({ preventScroll: true });
+    if (mode !== "result") return;
+    resultScrollBeforeHelp = ui.result.scrollTop;
+    switchMode("resultHelp");
+    ui.welcome.scrollTop = 0;
+    ui.helpResultBack.focus({ preventScroll: true });
+  });
+  ui.helpResultBack.addEventListener("click", () => {
+    if (mode !== "resultHelp") return;
+    switchMode("result");
+    byId("show-help").focus({ preventScroll: true });
   });
   byId("pause").addEventListener("click", pause);
   byId("resume").addEventListener("click", resume);
